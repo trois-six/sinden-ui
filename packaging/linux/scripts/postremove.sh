@@ -14,7 +14,7 @@ remove | purge | 0)
 	fi
 	if command -v udevadm >/dev/null 2>&1; then
 		udevadm control --reload || true
-		udevadm trigger --action=change --subsystem-match=input || true
+		udevadm trigger --action=change --subsystem-match=input --subsystem-match=usb || true
 	fi
 	;;
 esac

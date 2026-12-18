@@ -35,7 +35,7 @@ if [ "$1" = "configure" ] || [ "$1" = "1" ] || [ "$1" = "2" ] || [ -z "$1" ]; th
 	if command -v udevadm >/dev/null 2>&1; then
 		udevadm control --reload || true
 		udevadm trigger --action=change --subsystem-match=tty \
-			--subsystem-match=video4linux --subsystem-match=input || true
+			--subsystem-match=usb --subsystem-match=input || true
 	fi
 
 	if [ -d /run/systemd/system ]; then

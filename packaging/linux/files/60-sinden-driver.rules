@@ -1,15 +1,12 @@
-# sinden-driver udev rule: FALLBACK copy (see sinden-driver.service).
-# Gives the group `sinden` (the service's user) the Sinden light gun's
-# serial port and camera.
-# Guns: vendors 16c0 and 16d0, products 0f01, 0f02, 0f38, 0f39.
-SUBSYSTEMS=="usb", ATTRS{idVendor}=="16c0|16d0", ATTRS{idProduct}=="0f01|0f02|0f38|0f39", GOTO="sinden_match"
-# Cameras: 16d0:1097 and 16d0:1098.
-SUBSYSTEMS=="usb", ATTRS{idVendor}=="16d0", ATTRS{idProduct}=="1097|1098", GOTO="sinden_match"
-GOTO="sinden_end"
-
-LABEL="sinden_match"
-# ModemManager must not probe the gun's serial port (AT commands).
-SUBSYSTEM=="tty", GROUP="sinden", MODE="0660", ENV{ID_MM_DEVICE_IGNORE}="1"
-SUBSYSTEM=="video4linux", GROUP="sinden", MODE="0660"
-
-LABEL="sinden_end"
+# sinden-driver udev rule: FALLBACK copy of `sinden-driver service files`
+# (driver >= 0.4.0, which captures the camera over usbfs).
+# Sinden light gun: its serial port and its camera for the driver's
+# service (group sinden), the serial port never probed by ModemManager.
+# Its input event nodes are not touched: games read them.
+SUBSYSTEM=="tty", KERNEL=="ttyACM*", ATTRS{idVendor}=="16c0|16d0", ATTRS{idProduct}=="0f01|0f02|0f38|0f39", ENV{ID_MM_DEVICE_IGNORE}="1", GROUP="sinden", MODE="0660"
+# Its camera's USB device node (/dev/bus/usb/BBB/DDD): the driver captures
+# it itself (UVC over usbfs), uvcvideo detached from it meanwhile.
+SUBSYSTEM=="usb", ENV{DEVTYPE}=="usb_device", ATTR{idVendor}=="16d0", ATTR{idProduct}=="1097|1098", GROUP="sinden", MODE="0660"
+# The gun's bootloader during a firmware update (the Arduino Leonardo's,
+# Caterina): any Leonardo in its bootloader matches.
+SUBSYSTEM=="tty", KERNEL=="ttyACM*", ATTRS{idVendor}=="2341", ATTRS{idProduct}=="0036", ENV{ID_MM_DEVICE_IGNORE}="1", GROUP="sinden", MODE="0660"

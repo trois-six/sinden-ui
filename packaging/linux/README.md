@@ -55,7 +55,8 @@ files at its `@SERVICE_FILES@` marker and writes `dist/stage/sinden-driver.yaml`
 sysusers.d entries, or `useradd` without systemd), applies the tmpfiles.d
 entries and gives it the configuration directory, runs `systemd-hwdb
 update`, reloads udev and triggers the guns already plugged (`tty`,
-`video4linux`, `input`), then enables and (re)starts
+`usb`: the camera's USB device node, which the driver captures itself,
+`input`), then enables and (re)starts
 `sinden-driver.service`. `preremove.sh` stops and disables it on removal
 (not on upgrade); `postremove.sh` reloads systemd, updates the hwdb and
 triggers the input nodes again (the axes get the kernel's filter back),
