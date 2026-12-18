@@ -1,12 +1,12 @@
 {
-  "version": "0.3.0",
-  "tag": "driver-v0.3.0",
+  "version": "0.4.0",
+  "tag": "driver-v0.4.0",
   "assets": {
-    "x86_64-unknown-linux-musl": { "file": "sinden-driver-0.3.0-x86_64-unknown-linux-musl", "sha256": "4389546db801a728829c69a0014665063a96efe71dfe7e84d73c033c71a1d142" },
-    "aarch64-unknown-linux-musl": { "file": "sinden-driver-0.3.0-aarch64-unknown-linux-musl", "sha256": "d9de00a48fadc3ae3d4753dd46aa965cfbddae3f0f9b58dbbb695eaf7a3f0fc4" },
-    "armv7-unknown-linux-musleabihf": { "file": "sinden-driver-0.3.0-armv7-unknown-linux-musleabihf", "sha256": "69aeaec8a30b5c166e69c4898ab4c452f35aa0d237ddb1ddda5a709a0207f035" },
-    "armv7-unknown-linux-musleabihf-cortex-a9": { "file": "sinden-driver-0.3.0-armv7-unknown-linux-musleabihf-cortex-a9", "sha256": "6585564548a82129b0768caf57f28e870c4ba54f82a381fb422f4da70bddb184" },
-    "x86_64-pc-windows-msvc": { "file": "sinden-driver-0.3.0-x86_64-pc-windows-msvc.exe", "sha256": "7fb1695acf9055a1a92d82ffe261d44b05583b5a3a16b77b0f21d55a0ec34350" },
-    "universal-apple-darwin": { "file": "sinden-driver-0.3.0-universal-apple-darwin", "sha256": "786cf71348f3fefc99024ad564e0d0c062568e1df337b929c4666dca164910e0" }
+    "x86_64-unknown-linux-musl": { "file": "sinden-driver-0.4.0-x86_64-unknown-linux-musl", "sha256": "d5586bd4d51c4c84b8f198e242d0e484e36f69175f240238c3646502d0906654" },
+    "aarch64-unknown-linux-musl": { "file": "sinden-driver-0.4.0-aarch64-unknown-linux-musl", "sha256": "909be0f7ce2e995f8cbb9d04ea3dacd710d45bde9e33ec6b8ff64e8258f26586" },
+    "armv7-unknown-linux-musleabihf": { "file": "sinden-driver-0.4.0-armv7-unknown-linux-musleabihf", "sha256": "e98e0e3b8081781e1bf5773d7d23932a7fbd06c84730a1415dbc96ec4d226cc7" },
+    "armv7-unknown-linux-musleabihf-cortex-a9": { "file": "sinden-driver-0.4.0-armv7-unknown-linux-musleabihf-cortex-a9", "sha256": "8cd480cfd31a506a875818a3366841b96de01d81d492a2c7bba1e67f6f45806b" },
+    "x86_64-pc-windows-msvc": { "file": "sinden-driver-0.4.0-x86_64-pc-windows-msvc.exe", "sha256": "f18392b1161d669cc8d67904eea7671db6e81188ae3a20819a7beb66678bc3d6" },
+    "universal-apple-darwin": { "file": "sinden-driver-0.4.0-universal-apple-darwin", "sha256": "84bb2ce7cfe4e139a62cf7a6c5394796074ec9caddd6de565cff177e58cebabe" }
   }
 }
